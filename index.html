@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luis Chow — Desarrollador Full-Stack</title>
+<meta name="description" content="Portafolio de Luis Chow, desarrollador Junior Full-Stack. Proyectos en desarrollo web, machine learning y software de escritorio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0d1018;
+    --bg-soft:#141926;
+    --card:#161c2b;
+    --card-hover:#1c2435;
+    --border:#26304a;
+    --text:#e6e9f2;
+    --muted:#93a0bd;
+    --accent:#5eead4;
+    --accent-2:#38bdf8;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    line-height:1.65;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--accent);color:#0d1018;}
+  ::-webkit-scrollbar{width:11px;}
+  ::-webkit-scrollbar-track{background:var(--bg);}
+  ::-webkit-scrollbar-thumb{background:#2b3552;border-radius:6px;}
+  ::-webkit-scrollbar-thumb:hover{background:#3a4668;}
+  a{color:inherit;text-decoration:none;}
+  h1,h2,h3{font-family:'Space Grotesk',sans-serif;font-weight:700;line-height:1.15;}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed;top:0;left:0;width:100%;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 7vw;
+    background:rgba(13,16,24,0);
+    transition:background .35s ease,padding .35s ease,border-color .35s ease;
+    border-bottom:1px solid transparent;
+  }
+  nav.scrolled{
+    background:rgba(13,16,24,.85);
+    backdrop-filter:blur(12px);
+    padding:12px 7vw;
+    border-bottom:1px solid var(--border);
+  }
+  .logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.2rem;letter-spacing:.5px;cursor:pointer;transition:opacity .2s;}
+  .logo:hover{opacity:.78;}
+  .logo span{color:var(--accent);}
+  .nav-right{display:flex;align-items:center;gap:26px;}
+  .nav-links{display:flex;gap:26px;}
+  .nav-links a{font-size:.92rem;color:var(--muted);transition:color .2s;}
+  .nav-links a:hover{color:var(--accent);}
+  .lang-btn{
+    font-family:'JetBrains Mono',monospace;font-size:.8rem;
+    background:transparent;color:var(--text);
+    border:1px solid var(--border);border-radius:7px;
+    padding:6px 11px;cursor:pointer;transition:all .2s;
+  }
+  .lang-btn:hover{border-color:var(--accent);color:var(--accent);}
+
+  /* ---------- LAYOUT ---------- */
+  section{padding:110px 7vw;max-width:1180px;margin:0 auto;}
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;font-size:.82rem;
+    color:var(--accent);letter-spacing:1.5px;text-transform:uppercase;
+    margin-bottom:14px;
+  }
+  .section-title{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:18px;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100vh;display:flex;flex-direction:column;justify-content:center;
+    max-width:1180px;margin:0 auto;padding:120px 7vw 80px;position:relative;
+  }
+  .hero-glow{
+    position:absolute;top:8%;right:-5%;width:620px;height:620px;
+    background:radial-gradient(circle,rgba(94,234,212,.16),transparent 65%);
+    filter:blur(30px);z-index:-1;pointer-events:none;
+  }
+  .hero-grid{
+    position:absolute;inset:0;z-index:-1;pointer-events:none;
+    background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);
+    background-size:58px 58px;
+    mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,#000 30%,transparent 75%);
+    -webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,#000 30%,transparent 75%);
+    opacity:.5;
+  }
+  .hero-tag{
+    font-family:'JetBrains Mono',monospace;font-size:.9rem;color:var(--accent);
+    margin-bottom:22px;
+  }
+  .hero h1{
+    font-size:clamp(2.3rem,5vw,4rem);letter-spacing:-1px;margin-bottom:20px;
+  }
+  .hero-inner{display:flex;align-items:center;gap:58px;}
+  .hero-text{flex:1;min-width:0;}
+  .hero-photo{flex-shrink:0;width:300px;position:relative;}
+  .hero-photo::before{
+    content:"";position:absolute;inset:16px -16px -16px 16px;
+    border:1px solid var(--accent);border-radius:18px;opacity:.38;z-index:0;
+  }
+  .hero-photo img{
+    position:relative;z-index:1;width:100%;display:block;border-radius:16px;
+    border:1px solid var(--border);
+  }
+  @media (max-width:880px){
+    .hero-inner{flex-direction:column;align-items:flex-start;gap:42px;}
+    .hero-photo{width:230px;align-self:center;}
+  }
+  .hero h1 .grad{
+    background:linear-gradient(110deg,var(--accent),var(--accent-2));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero-sub{
+    font-size:clamp(1rem,2vw,1.2rem);color:var(--muted);
+    max-width:560px;margin-bottom:38px;
+  }
+  .hero-cta{display:flex;gap:16px;flex-wrap:wrap;}
+  .btn{
+    font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.95rem;
+    padding:13px 26px;border-radius:9px;cursor:pointer;transition:all .25s;
+    display:inline-flex;align-items:center;gap:8px;border:1px solid transparent;
+  }
+  .btn-primary{background:var(--accent);color:#0d1018;}
+  .btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 30px -10px rgba(94,234,212,.5);}
+  .btn-ghost{background:transparent;border-color:var(--border);color:var(--text);}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-3px);}
+
+  /* ---------- ABOUT ---------- */
+  .about-text{font-size:1.08rem;color:var(--muted);max-width:720px;margin-bottom:34px;}
+  .about-text strong{color:var(--text);font-weight:600;}
+  .stack-label{
+    font-family:'JetBrains Mono',monospace;font-size:.82rem;
+    color:var(--muted);margin-bottom:14px;text-transform:uppercase;letter-spacing:1px;
+  }
+  .chips{display:flex;flex-wrap:wrap;gap:10px;}
+  .chip{
+    font-family:'JetBrains Mono',monospace;font-size:.83rem;
+    background:var(--bg-soft);border:1px solid var(--border);
+    color:var(--text);padding:7px 13px;border-radius:7px;transition:all .2s;
+  }
+  .chip:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px);}
+
+  /* ---------- PROJECTS ---------- */
+  .projects-grid{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:24px;
+  }
+  .project-card{
+    background:var(--card);border:1px solid var(--border);border-radius:14px;
+    padding:28px;display:flex;flex-direction:column;
+    transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease;
+  }
+  .project-card:hover{
+    transform:translateY(-7px);border-color:var(--accent);
+    box-shadow:0 22px 44px -22px rgba(0,0,0,.7);
+  }
+  .project-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
+  .project-icon{
+    width:46px;height:46px;border-radius:11px;
+    background:linear-gradient(135deg,rgba(94,234,212,.14),rgba(56,189,248,.08));
+    border:1px solid var(--border);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'JetBrains Mono',monospace;font-size:.95rem;font-weight:500;
+    color:var(--accent);
+  }
+  .project-type{
+    font-family:'JetBrains Mono',monospace;font-size:.72rem;
+    color:var(--muted);text-transform:uppercase;letter-spacing:1px;
+  }
+  .project-card h3{font-size:1.22rem;margin-bottom:10px;}
+  .project-desc{color:var(--muted);font-size:.94rem;margin-bottom:18px;flex-grow:1;}
+  .project-tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:20px;}
+  .tag{
+    font-family:'JetBrains Mono',monospace;font-size:.74rem;
+    color:var(--accent);background:rgba(94,234,212,.08);
+    padding:4px 9px;border-radius:5px;
+  }
+  .project-links{display:flex;gap:10px;flex-wrap:wrap;}
+  .plink{
+    font-size:.85rem;font-weight:600;font-family:'Space Grotesk',sans-serif;
+    padding:9px 15px;border-radius:8px;transition:all .2s;
+    border:1px solid var(--border);
+  }
+  .plink.primary{background:var(--accent);color:#0d1018;border-color:var(--accent);}
+  .plink.primary:hover{filter:brightness(1.12);transform:translateY(-2px);}
+  .plink.ghost{color:var(--text);}
+  .plink.ghost:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px);}
+
+  /* ---------- CONTACT ---------- */
+  .contact{text-align:center;}
+  .contact .section-title{margin-bottom:14px;}
+  .contact-sub{color:var(--muted);max-width:520px;margin:0 auto 38px;}
+  .contact-links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+  .contact-link{
+    display:flex;align-items:center;gap:10px;
+    background:var(--card);border:1px solid var(--border);
+    padding:14px 22px;border-radius:10px;font-weight:500;
+    transition:all .25s;
+  }
+  .contact-link:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-3px);}
+  footer{
+    text-align:center;padding:40px 7vw;color:var(--muted);font-size:.86rem;
+    border-top:1px solid var(--border);
+  }
+
+  /* ---------- REVEAL ---------- */
+  .reveal{opacity:0;transform:translateY(34px);transition:opacity .7s ease,transform .7s ease;}
+  .reveal.visible{opacity:1;transform:none;}
+  [data-delay="1"]{transition-delay:.08s;}
+  [data-delay="2"]{transition-delay:.16s;}
+  [data-delay="3"]{transition-delay:.24s;}
+  [data-delay="4"]{transition-delay:.32s;}
+  @media (prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none;}
+    html{scroll-behavior:auto;}
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:680px){
+    .nav-links{display:none;}
+    section{padding:80px 7vw;}
+    .hero{padding:110px 7vw 60px;}
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="#inicio" class="logo">Luis<span>Chow</span></a>
+  <div class="nav-right">
+    <div class="nav-links">
+      <a href="#about" data-es="Sobre mí" data-en="About">Sobre mí</a>
+      <a href="#projects" data-es="Proyectos" data-en="Projects">Proyectos</a>
+      <a href="#contact" data-es="Contacto" data-en="Contact">Contacto</a>
+    </div>
+    <button class="lang-btn" id="langBtn" onclick="toggleLang()">EN</button>
+  </div>
+</nav>
+
+<header class="hero" id="inicio">
+  <div class="hero-glow"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-tag reveal" data-es="// Disponible para trabajo remoto" data-en="// Available for remote work">// Disponible para trabajo remoto</div>
+      <h1 class="reveal" data-delay="1">
+        <span data-es="Hola, soy Luis —" data-en="Hi, I'm Luis —">Hola, soy Luis —</span><br>
+        <span class="grad" data-es="Desarrollador Full-Stack" data-en="Full-Stack Developer">Desarrollador Full-Stack</span>
+      </h1>
+      <p class="hero-sub reveal" data-delay="2"
+         data-es="Estudiante de Ingeniería en Computación que construye aplicaciones web, machine learning aplicado y software de escritorio. Inglés avanzado (C1)."
+         data-en="Computer Engineering student building web applications, applied machine learning and desktop software. Advanced English (C1).">
+        Estudiante de Ingeniería en Computación que construye aplicaciones web, machine learning aplicado y software de escritorio. Inglés avanzado (C1).
+      </p>
+      <div class="hero-cta reveal" data-delay="3">
+        <a href="#projects" class="btn btn-primary" data-es="Ver proyectos" data-en="View projects">Ver proyectos</a>
+        <a href="#contact" class="btn btn-ghost" data-es="Contactarme" data-en="Get in touch">Contactarme</a>
+      </div>
+    </div>
+    <div class="hero-photo reveal" data-delay="2">
+      <img src="luis.jpg" alt="Luis Chow">
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="eyebrow reveal" data-es="Sobre mí" data-en="About me">Sobre mí</div>
+  <h2 class="section-title reveal" data-delay="1" data-es="Aprendo construyendo cosas reales" data-en="I learn by building real things">Aprendo construyendo cosas reales</h2>
+  <p class="about-text reveal" data-delay="2"
+     data-es="Tengo 20 años y estudio Ingeniería en Computación en la Universidad Rafael Urdaneta, en Maracaibo, Venezuela. Me gusta trabajar a lo largo de toda la pila tecnológica: desde interfaces y APIs hasta modelos de machine learning y aplicaciones de escritorio. Cada proyecto de esta página lo diseñé, programé y desplegué yo mismo. Estoy disponible para trabajo remoto."
+     data-en="I'm 20 years old and study Computer Engineering at Universidad Rafael Urdaneta, in Maracaibo, Venezuela. I enjoy working across the whole stack: from interfaces and APIs to machine learning models and desktop applications. Every project on this page was designed, coded and deployed by me. I'm available for remote work.">
+    Tengo 20 años y estudio Ingeniería en Computación en la Universidad Rafael Urdaneta, en Maracaibo, Venezuela. Me gusta trabajar a lo largo de toda la pila tecnológica: desde interfaces y APIs hasta modelos de machine learning y aplicaciones de escritorio. Cada proyecto de esta página lo diseñé, programé y desplegué yo mismo. Estoy disponible para trabajo remoto.
+  </p>
+  <div class="stack-label reveal" data-delay="2" data-es="Tecnologías que manejo" data-en="Technologies I work with">Tecnologías que manejo</div>
+  <div class="chips reveal" data-delay="3" id="chips"></div>
+</section>
+
+<section id="projects">
+  <div class="eyebrow reveal" data-es="Portafolio" data-en="Portfolio">Portafolio</div>
+  <h2 class="section-title reveal" data-delay="1" data-es="Proyectos seleccionados" data-en="Selected projects">Proyectos seleccionados</h2>
+  <div class="projects-grid" id="projectsGrid"></div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="eyebrow reveal" data-es="Contacto" data-en="Contact">Contacto</div>
+  <h2 class="section-title reveal" data-delay="1" data-es="Trabajemos juntos" data-en="Let's work together">Trabajemos juntos</h2>
+  <p class="contact-sub reveal" data-delay="2"
+     data-es="¿Buscas un desarrollador junior con ganas de aprender y aportar? Escríbeme — respondo rápido."
+     data-en="Looking for a junior developer eager to learn and contribute? Reach out — I reply fast.">
+    ¿Buscas un desarrollador junior con ganas de aprender y aportar? Escríbeme — respondo rápido.
+  </p>
+  <div class="contact-links reveal" data-delay="3">
+    <a class="contact-link" href="mailto:luisfchow69@gmail.com">luisfchow69@gmail.com</a>
+    <a class="contact-link" href="https://github.com/LuisChow" target="_blank" rel="noopener">GitHub</a>
+    <a class="contact-link" href="https://www.linkedin.com/in/luis-chow/" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+</section>
+
+<footer>
+  <span data-es="Diseñado y construido por Luis Chow · 2026" data-en="Designed and built by Luis Chow · 2026">Diseñado y construido por Luis Chow · 2026</span>
+</footer>
+
+<script>
+/* ---------- DATA ---------- */
+const STACK = ["Python","TensorFlow","JavaScript","TypeScript","Angular","Node.js","Express","C#","C++","SQL","PostgreSQL","Electron","Git"];
+
+const PROJECTS = [
+  {
+    type:"Desktop · Full-Stack",
+    title:"Inventario Chow",
+    es:"Aplicación de escritorio para gestión de inventario empresarial: API REST con 27+ endpoints, ventas, facturación y respaldos automatizados.",
+    en:"Desktop app for business inventory management: a 27+ endpoint REST API, sales, invoicing and automated backups.",
+    tags:["Electron","Angular","Express","SQLite"],
+    links:[
+      {es:"Descargar",en:"Download",url:"https://github.com/LuisChow/sistema-inventario/releases/latest",primary:true},
+      {es:"Código",en:"Code",url:"https://github.com/LuisChow/sistema-inventario"}
+    ]
+  },
+  {
+    type:"Machine Learning",
+    title:"Clasificador de Materiales con IA",
+    es:"Red neuronal (transfer learning con MobileNetV2) que clasifica materiales reciclables en 5 categorías, con interfaz web.",
+    en:"Neural network (transfer learning with MobileNetV2) that classifies recyclable materials into 5 categories, with a web interface.",
+    tags:["Python","TensorFlow","Streamlit"],
+    links:[
+      {es:"Demo en vivo",en:"Live demo",url:"https://clasificador-materiales-reciclables-gw5qby2fdrqyngha4smndc.streamlit.app/",primary:true},
+      {es:"Código",en:"Code",url:"https://github.com/LuisChow/clasificador-materiales-reciclables"}
+    ]
+  },
+  {
+    type:"Web App",
+    title:"Gestor de Finanzas Personales",
+    es:"Aplicación web para controlar ingresos y gastos, con dashboard interactivo, presupuestos y persistencia local sin backend.",
+    en:"Web app to track income and expenses, with an interactive dashboard, budgets and local persistence without a backend.",
+    tags:["JavaScript","Chart.js","IndexedDB"],
+    links:[
+      {es:"Demo en vivo",en:"Live demo",url:"https://luischow.github.io/gestor-finanzas-personales/",primary:true},
+      {es:"Código",en:"Code",url:"https://github.com/LuisChow/gestor-finanzas-personales"}
+    ]
+  },
+  {
+    type:"Desktop App",
+    title:"Sistema de Gestión Académica",
+    es:"Aplicación de escritorio para administrar estudiantes, profesores, cursos, inscripciones y notas de una institución educativa.",
+    en:"Desktop application to manage students, teachers, courses, enrollments and grades for an educational institution.",
+    tags:["C#","Windows Forms","PostgreSQL"],
+    links:[
+      {es:"Código",en:"Code",url:"https://github.com/LuisChow/sistema-gestion-academica"}
+    ]
+  },
+  {
+    type:"Web App",
+    title:"Visualizador del Tiempo",
+    es:"Aplicación en Angular que muestra la hora en 11 formatos visuales, con estado reactivo (RxJS) y rutas protegidas.",
+    en:"Angular app that displays the current time in 11 visual formats, with reactive state (RxJS) and protected routes.",
+    tags:["Angular","TypeScript","RxJS"],
+    links:[
+      {es:"Demo en vivo",en:"Live demo",url:"https://visualizador-de-tiempo.netlify.app/",primary:true},
+      {es:"Código",en:"Code",url:"https://github.com/LuisChow/visualizador-de-tiempo"}
+    ]
+  },
+  {
+    type:"Web Component",
+    title:"Reproductor de Música",
+    es:"Reproductor de música y gestor de playlists construido como Web Component en JavaScript puro, con Shadow DOM.",
+    en:"Music player and playlist manager built as a pure-JavaScript Web Component, using Shadow DOM.",
+    tags:["JavaScript","Web Components"],
+    links:[
+      {es:"Demo en vivo",en:"Live demo",url:"https://luischow.github.io/reproductor-de-musica/",primary:true},
+      {es:"Código",en:"Code",url:"https://github.com/LuisChow/reproductor-de-musica"}
+    ]
+  },
+  {
+    type:"Estructuras de Datos",
+    title:"Sucesión Real con Árboles Binarios",
+    es:"Sistema de linaje real implementado en C++ puro con árboles binarios, sin librerías de terceros.",
+    en:"Royal lineage system implemented in pure C++ with binary trees, no third-party libraries.",
+    tags:["C++"],
+    links:[
+      {es:"Código",en:"Code",url:"https://github.com/LuisChow/sistema-sucesion-arboles-binarios"}
+    ]
+  }
+];
+
+/* ---------- RENDER ---------- */
+let lang = "es";
+
+function renderChips(){
+  document.getElementById("chips").innerHTML =
+    STACK.map(t=>`<span class="chip">${t}</span>`).join("");
+}
+
+function renderProjects(){
+  const grid = document.getElementById("projectsGrid");
+  grid.innerHTML = PROJECTS.map((p,i)=>{
+    const delay = (i%4)+1;
+    const desc = lang==="es"? p.es : p.en;
+    const tags = p.tags.map(t=>`<span class="tag">${t}</span>`).join("");
+    const links = p.links.map(l=>{
+      const label = lang==="es"? l.es : l.en;
+      const cls = l.primary? "plink primary" : "plink ghost";
+      return `<a class="${cls}" href="${l.url}" target="_blank" rel="noopener">${label}</a>`;
+    }).join("");
+    return `<article class="project-card reveal" data-delay="${delay}">
+      <div class="project-top">
+        <div class="project-icon">${String(i+1).padStart(2,"0")}</div>
+        <div class="project-type">${p.type}</div>
+      </div>
+      <h3>${p.title}</h3>
+      <p class="project-desc">${desc}</p>
+      <div class="project-tags">${tags}</div>
+      <div class="project-links">${links}</div>
+    </article>`;
+  }).join("");
+  observeReveals();
+}
+
+/* ---------- LANGUAGE ---------- */
+function applyLang(){
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-es]").forEach(el=>{
+    el.textContent = el.getAttribute("data-"+lang);
+  });
+  document.getElementById("langBtn").textContent = lang==="es"? "EN" : "ES";
+  renderProjects();
+}
+function toggleLang(){
+  lang = lang==="es"? "en":"es";
+  applyLang();
+}
+
+/* ---------- REVEAL ---------- */
+let revealObserver;
+function observeReveals(){
+  document.querySelectorAll(".reveal:not(.visible)").forEach(el=>revealObserver.observe(el));
+}
+
+/* ---------- INIT ---------- */
+document.addEventListener("DOMContentLoaded",()=>{
+  renderChips();
+
+  revealObserver = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add("visible");
+        revealObserver.unobserve(e.target);
+      }
+    });
+  },{threshold:.18});
+
+  applyLang();          /* renders projects + observes */
+  observeReveals();
+
+  const nav = document.getElementById("nav");
+  const onScroll = ()=>{ nav.classList.toggle("scrolled", window.scrollY>40); };
+  window.addEventListener("scroll",onScroll,{passive:true});
+  onScroll();
+
+  /* hero glow parallax */
+  const glow = document.querySelector(".hero-glow");
+  window.addEventListener("scroll",()=>{
+    glow.style.transform = `translateY(${window.scrollY*0.25}px)`;
+  },{passive:true});
+});
+</script>
+</body>
+</html>
